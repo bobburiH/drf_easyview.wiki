@@ -1,41 +1,85 @@
-Welcome to the django_easyview wiki!
-# Django EasyView Wiki
+## django_easyview
 
-Welcome to the Django EasyView wiki! This wiki provides documentation and resources for using Django EasyView, a lightweight package that automates the creation of Django REST Framework (DRF) API views for all models in your Django project.
+Rapidly generate DRF API views for all models in your Django project. Simplifies development, but use with caution in production.
 
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Installation](#installation)
+- [Django EasyView](#django-easyview)
+- [Django DRF Package](#django-drf-package)
+  - [Overview](#overview)
+  - [Installation](#installation)
 - [Usage](#usage)
-- [API Reference](#api-reference)
+  - [Database Migration](#database-migration)
+  - [Starting the Server](#starting-the-server)
+  - [Accessing the APIs](#accessing-the-apis)
 - [Contributing](#contributing)
 - [License](#license)
+- [Contact](#contact)
 
-## Introduction
+## Django EasyView
 
-Django EasyView is a powerful tool that simplifies the development process by automatically generating API views and serializers for all models in your Django project. With EasyView, you can effortlessly expose your models as robust and customizable APIs, reducing the amount of boilerplate code and accelerating your development workflow.
+The Django DRF Package is a convenient package designed to simplify the integration of Django and Django Rest Framework (DRF). It provides tools and utilities that automate common tasks, such as model registration with the admin site, generation of serializers and viewsets, and setup of URL patterns for API endpoints.
 
-## Installation
+## Django DRF Package
 
-To install Django EasyView, follow the instructions provided in the [Installation Guide](installation.md). This guide will walk you through the steps required to set up Django EasyView in your Django project and configure it properly.
+### Overview
+
+The Django DRF Package is a convenient package designed to simplify the integration of Django and Django Rest Framework (DRF). It provides tools and utilities that automate common tasks, such as model registration with the admin site, generation of serializers and viewsets, and setup of URL patterns for API endpoints.
+
+### Installation
+
+To install the Django DRF Package, follow these steps:
+
+1. Clone the package repository from [GitHub](https://github.com/bobburiH/django_easyview).
+2. Copy the contents of the `django_easyview` folder to your project directory.
+3. Add `'django_easyview'` to the `INSTALLED_APPS` list in your project's settings file.
+4. Include the package's URLs in your project's `urls.py` file:
+
+    ```python
+    from django.urls import include, path
+   
+    urlpatterns = [
+        # ... other URL patterns
+        path('easyview/', include('django_easyview.urls')),
+    ]
+    ```
 
 ## Usage
 
-Once installed, Django EasyView offers a range of features and options to customize your API views. Refer to the [Usage Guide](usage.md) to learn how to leverage the full potential of Django EasyView and effectively use it in your project.
+Once models are created, you can add this package to your Django project to automatically create an OpenAPI for all your models. With the reference provided by the package, you can start creating custom API views based on your business or personal requirements.
 
-## API Reference
+Here's how you can use the package to create your custom API views:
 
-The API Reference section provides detailed documentation for all the classes, functions, and methods available in Django EasyView. It serves as a comprehensive resource for understanding the different components and their usage. Explore the [API Reference](api-reference.md) to learn more.
+1. Ensure that the Django DRF Package is installed and added to your project as explained in the installation steps.
 
-## Contributing
+2. Start the development server by running the following command:
 
-We welcome contributions from the community! If you want to contribute to Django EasyView, please check out the [Contributing Guide](contributing.md) for guidelines on how to get involved. Whether it's bug reports, feature requests, or code contributions, your contributions are highly appreciated.
+    ```shell
+    python manage.py runserver
+    ```
 
-## License
+3. Access the OpenAPI documentation for your models by appending `/easyview/` to the base URL of your Django project. For example, if your project is running at `http://localhost:8000/`, the OpenAPI documentation will be available at `http://localhost:8000/easyview/`.
 
-Django EasyView is released under the [MIT License](license.md). Make sure to review the terms and conditions specified in the license file before using the package.
+4. Explore the available models and their corresponding endpoints in the OpenAPI documentation. This will provide you with the necessary information to create your custom API views.
 
----
+5. Based on your requirements, you can create custom API views using Django Rest Framework's class-based views or function-based views. Refer to the Django Rest Framework documentation for detailed instructions on creating custom API views.
 
+    #### Database Migration
 
+    Before using the package, run the database migration command to create the necessary tables:
+
+    ```shell
+    python manage.py migrate
+    ```
+
+    #### Starting the Server
+
+    To start the development server and access the APIs provided by your models, use the following command:
+
+    ```shell
+    python manage.py runserver
+    ```
+
+    #### Accessing the APIs
+
+    Once the server is running, you can access the APIs for your models by appending `/easyview/` to the base URL

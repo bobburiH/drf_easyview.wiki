@@ -38,6 +38,4 @@ Django EasyView is released under the [MIT License](license.md). Make sure to re
 
 ---
 
-Feel free to edit and expand upon this content to provide more specific information about your Django EasyView package and its features. Remember to create separate Markdown files for each section and link them appropriately using relative links within the content.
 
-Happy documenting!
